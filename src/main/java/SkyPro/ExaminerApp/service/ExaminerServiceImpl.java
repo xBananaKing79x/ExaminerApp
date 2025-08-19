@@ -1,9 +1,10 @@
 package SkyPro.ExaminerApp.service;
 
+import SkyPro.ExaminerApp.Domain.Question;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-import skypro.examinerservice.domain.Question;
+
 
 import java.util.*;
 
@@ -11,13 +12,14 @@ import java.util.*;
 public class ExaminerServiceImpl implements ExaminerService {
 
     private final QuestionService questionService;
+    private final Random random = new Random();
 
     public ExaminerServiceImpl(QuestionService questionService) {
         this.questionService = questionService;
     }
 
     @Override
-    public Collection<Question> getQuestions(int amount) {
+    public Collection getQuestions(int amount) {
         // Получаем все доступные вопросы
         Collection<Question> allQuestions = questionService.getAll();
 
@@ -32,12 +34,9 @@ public class ExaminerServiceImpl implements ExaminerService {
         return getQuestions(amount, allQuestions);
     }
 
-    private static Set<Question> getQuestions(int amount, Collection<Question> allQuestions) {
+    private Set<Question> getQuestions(int amount, Collection<Question> allQuestions) {
         Set<Question> uniqueQuestions = new HashSet<>();
         List<Question> allQuestionsList = new ArrayList<>(allQuestions);
-
-        // Генератор случайных чисел
-        Random random = new Random();
 
         // Заполняем коллекцию случайными уникальными вопросами
         while (uniqueQuestions.size() < amount) {

@@ -1,9 +1,9 @@
 package SkyPro.ExaminerApp.Controllers;
 
 
+import SkyPro.ExaminerApp.Domain.Question;
+import SkyPro.ExaminerApp.service.JavaQuestionService;
 import org.springframework.web.bind.annotation.*;
-import skypro.examinerservice.domain.Question;
-import skypro.examinerservice.service.JavaQuestionService;
 
 import java.util.Collection;
 

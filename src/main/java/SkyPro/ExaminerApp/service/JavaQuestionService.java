@@ -1,7 +1,7 @@
 package SkyPro.ExaminerApp.service;
 
+import SkyPro.ExaminerApp.Domain.Question;
 import org.springframework.stereotype.Service;
-import skypro.examinerservice.domain.Question;
 
 import java.util.*;
 
@@ -9,6 +9,8 @@ import java.util.*;
 public class JavaQuestionService implements QuestionService {
 
     private final Set<Question> questions = new HashSet<>();
+    private final Random random = new Random();
+
 
     @Override
     public Collection<Question> getQuestions(int amount) {
@@ -37,7 +39,6 @@ public class JavaQuestionService implements QuestionService {
             throw new NoSuchElementException("No questions available");
         }
         List<Question> questionList = new ArrayList<>(questions);
-        Random random = new Random();
         int randomIndex = random.nextInt(questionList.size());
         return questionList.get(randomIndex);
     }
