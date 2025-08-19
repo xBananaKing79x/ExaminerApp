@@ -1,6 +1,7 @@
 package SkyPro.ExaminerApp.service;
 
-import skypro.examinerservice.domain.Question;
+
+import SkyPro.ExaminerApp.Domain.Question;
 
 import java.util.Collection;
 

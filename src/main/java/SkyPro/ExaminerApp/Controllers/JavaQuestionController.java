@@ -1,9 +1,10 @@
 package SkyPro.ExaminerApp.Controllers;
 
 
+import SkyPro.ExaminerApp.Domain.Question;
+import SkyPro.ExaminerApp.service.JavaQuestionService;
+import SkyPro.ExaminerApp.service.QuestionService;
 import org.springframework.web.bind.annotation.*;
-import skypro.examinerservice.domain.Question;
-import skypro.examinerservice.service.JavaQuestionService;
 
 import java.util.Collection;
 
@@ -11,25 +12,25 @@ import java.util.Collection;
 @RequestMapping("/exam/java")
 public class JavaQuestionController {
 
-    private final JavaQuestionService javaQuestionService;
+    private final QuestionService QuestionService;
 
-    public JavaQuestionController(JavaQuestionService javaQuestionService) {
-        this.javaQuestionService = javaQuestionService;
+    public JavaQuestionController(QuestionService QuestionService) {
+        this.QuestionService = QuestionService;
     }
 
-    @PostMapping("/add")
+    @GetMapping("/add")
     public Question addQuestion(@RequestParam String question, @RequestParam String answer) {
-        return javaQuestionService.add(question, answer);
+        return QuestionService.add(question, answer);
     }
 
-    @DeleteMapping("/remove")
+    @GetMapping("/remove")
     public void removeQuestion(@RequestParam String question, @RequestParam String answer) {
         Question questionToRemove = new Question(question, answer);
-        javaQuestionService.remove(questionToRemove);
+        QuestionService.remove(questionToRemove);
     }
 
     @GetMapping
     public Collection<Question> getAllQuestions() {
-        return javaQuestionService.getAll();
+        return QuestionService.getAll();
     }
 }

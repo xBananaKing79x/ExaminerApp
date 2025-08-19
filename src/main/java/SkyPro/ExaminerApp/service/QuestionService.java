@@ -1,11 +1,13 @@
 package SkyPro.ExaminerApp.service;
 
-import skypro.examinerservice.domain.Question;
+
+import SkyPro.ExaminerApp.Domain.Question;
 
 import java.util.Collection;
 
 public interface QuestionService {
     Collection<Question> getQuestions(int amount);
+
     // Добавление вопроса
     Question add(String question, String answer);
 
