@@ -3,6 +3,7 @@ package SkyPro.ExaminerApp.service;
 import SkyPro.ExaminerApp.Domain.Question;
 import org.springframework.stereotype.Service;
 
+
 import java.util.*;
 
 @Service
@@ -10,8 +11,6 @@ public class JavaQuestionService implements QuestionService {
 
     private final Set<Question> questions = new HashSet<>();
     private final Random random = new Random();
-
-
     @Override
     public Collection<Question> getQuestions(int amount) {
         return List.of();
