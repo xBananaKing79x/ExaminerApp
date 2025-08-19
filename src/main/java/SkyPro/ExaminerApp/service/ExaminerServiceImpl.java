@@ -12,7 +12,6 @@ import java.util.*;
 public class ExaminerServiceImpl implements ExaminerService {
 
     private final QuestionService questionService;
-    private static final Random random = new Random();
     public ExaminerServiceImpl(QuestionService questionService) {
         this.questionService = questionService;
     }
@@ -35,8 +34,6 @@ public class ExaminerServiceImpl implements ExaminerService {
 
     private Set<Question> getQuestions(int amount, Collection<Question> allQuestions) {
         Set<Question> uniqueQuestions = new HashSet<>();
-        List<Question> allQuestionsList = new ArrayList<>(allQuestions);
-
 
         // Заполняем коллекцию случайными уникальными вопросами
         while (uniqueQuestions.size() < amount) {
