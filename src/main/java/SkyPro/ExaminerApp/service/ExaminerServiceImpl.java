@@ -33,15 +33,14 @@ public class ExaminerServiceImpl implements ExaminerService {
         return getQuestions(amount, allQuestions);
     }
 
-    private static Set<Question> getQuestions(int amount, Collection<Question> allQuestions) {
+    private Set<Question> getQuestions(int amount, Collection<Question> allQuestions) {
         Set<Question> uniqueQuestions = new HashSet<>();
         List<Question> allQuestionsList = new ArrayList<>(allQuestions);
 
 
         // Заполняем коллекцию случайными уникальными вопросами
         while (uniqueQuestions.size() < amount) {
-            int randomIndex = random.nextInt(allQuestionsList.size());
-            Question randomQuestion = allQuestionsList.get(randomIndex);
+            Question randomQuestion = questionService.getRandomQuestion();
             uniqueQuestions.add(randomQuestion);
         }
         return uniqueQuestions;
